@@ -16,9 +16,9 @@ Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estát
 
 ## Instalación de plugins (`.vcp`)
 
-1. Descarga el paquete `p2p-libraries.vcp` desde [Releases](https://github.com/pericorl-tech/videocloud-plugin-release/releases).
+1. Descarga el paquete `p2p-libraries.vcp` desde [Releases](https://github.com/pericorl-tech/videocloub-plugin-release/releases).
 2. En VideoCloub, abre **Ajustes → Plugins** y arrastra el archivo `.vcp` (VideoCloub verifica automáticamente su `SHA256SUMS` interno).
-3. Para actualizaciones automáticas desde este repositorio público, configura el repositorio de actualizaciones del plugin a `pericorl-tech/videocloud-plugin-release`.
+3. Para actualizaciones automáticas desde este repositorio público, configura el repositorio de actualizaciones del plugin a `pericorl-tech/videocloub-plugin-release`.
 
 ## Instalación del sidecar P2P (`videocloud-p2p-daemon`)
 

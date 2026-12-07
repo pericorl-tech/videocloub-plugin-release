@@ -5,7 +5,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = "pericorl-tech/videocloud-plugin-release"
+$Repo = "pericorl-tech/videocloub-plugin-release"
 
 $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
 $FileName = "videocloud-p2p-daemon-windows-$Arch.exe"

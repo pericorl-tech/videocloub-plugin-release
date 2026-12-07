@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="pericorl-tech/videocloud-plugin-release"
+REPO="pericorl-tech/videocloub-plugin-release"
 VERSION="latest"
 INSTALL_DIR="${HOME}/.local/bin"
 
