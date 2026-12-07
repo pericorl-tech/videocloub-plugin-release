@@ -1,16 +1,16 @@
 # VideoCloub Plugins · Distribución Oficial
 
-Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estáticos del sidecar `videocloud-p2p-daemon` para **VideoCloub**.
+Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estáticos del sidecar `videocloub-p2p-daemon` para **VideoCloub**.
 
 ## Contenido de cada Release
 
 | Artefacto | Descripción | Plataformas |
 |---|---|---|
 | `p2p-libraries.vcp` | Plugin oficial de Bibliotecas Privadas Descentralizadas (P2P por invitación) | Linux / Windows (arquitectura independiente) |
-| `videocloud-p2p-daemon-linux-amd64` | Sidecar `go-libp2p` estático | Linux `x86_64` |
-| `videocloud-p2p-daemon-linux-arm64` | Sidecar `go-libp2p` estático | Linux `arm64` (Raspberry Pi 4/5, servidores ARM64) |
-| `videocloud-p2p-daemon-windows-amd64.exe` | Sidecar `go-libp2p` estático | Windows 10/11 `x64` |
-| `videocloud-p2p-daemon-windows-arm64.exe` | Sidecar `go-libp2p` estático | Windows `arm64` |
+| `videocloub-p2p-daemon-linux-amd64` | Sidecar `go-libp2p` estático | Linux `x86_64` |
+| `videocloub-p2p-daemon-linux-arm64` | Sidecar `go-libp2p` estático | Linux `arm64` (Raspberry Pi 4/5, servidores ARM64) |
+| `videocloub-p2p-daemon-windows-amd64.exe` | Sidecar `go-libp2p` estático | Windows 10/11 `x64` |
+| `videocloub-p2p-daemon-windows-arm64.exe` | Sidecar `go-libp2p` estático | Windows `arm64` |
 | `SHA256SUMS.txt` | Sumas SHA-256 de todos los artefactos | Todas |
 | `manifest-latest.json` | Manifiesto JSON con versiones, hashes y URLs | Todas |
 
@@ -20,7 +20,7 @@ Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estát
 2. En VideoCloub, abre **Ajustes → Plugins** y arrastra el archivo `.vcp` (VideoCloub verifica automáticamente su `SHA256SUMS` interno).
 3. Para actualizaciones automáticas desde este repositorio público, configura el repositorio de actualizaciones del plugin a `pericorl-tech/videocloub-plugin-release`.
 
-## Instalación del sidecar P2P (`videocloud-p2p-daemon`)
+## Instalación del sidecar P2P (`videocloub-p2p-daemon`)
 
 ### Linux (`amd64` y `arm64`)
 

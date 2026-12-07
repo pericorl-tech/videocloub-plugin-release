@@ -1,14 +1,14 @@
 ﻿#Requires -Version 5.1
 param(
     [string]$Version = "latest",
-    [string]$InstallDir = "$env:LOCALAPPDATA\VideoCloud\bin"
+    [string]$InstallDir = "$env:LOCALAPPDATA\VideoCloub\bin"
 )
 
 $ErrorActionPreference = "Stop"
 $Repo = "pericorl-tech/videocloub-plugin-release"
 
 $Arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "amd64" }
-$FileName = "videocloud-p2p-daemon-windows-$Arch.exe"
+$FileName = "videocloub-p2p-daemon-windows-$Arch.exe"
 
 if ($Version -eq "latest") {
     $BaseUrl = "https://github.com/$Repo/releases/latest/download"
@@ -38,8 +38,8 @@ try {
     }
 
     New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-    Copy-Item -Path $BinPath -Destination (Join-Path $InstallDir "videocloud-p2p-daemon.exe") -Force
-    Write-Host "Instalado correctamente en $(Join-Path $InstallDir 'videocloud-p2p-daemon.exe')"
+    Copy-Item -Path $BinPath -Destination (Join-Path $InstallDir "videocloub-p2p-daemon.exe") -Force
+    Write-Host "Instalado correctamente en $(Join-Path $InstallDir 'videocloub-p2p-daemon.exe')"
 }
 finally {
     if (Test-Path $TmpDir) {

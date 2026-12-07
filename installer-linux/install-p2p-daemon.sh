@@ -26,7 +26,7 @@ else
   BASE_URL="https://github.com/${REPO}/releases/download/${VERSION}"
 fi
 
-FILENAME="videocloud-p2p-daemon-linux-${ARCH}"
+FILENAME="videocloub-p2p-daemon-linux-${ARCH}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "${TMP_DIR}"' EXIT
 
@@ -39,5 +39,5 @@ curl -fsSL "${BASE_URL}/${FILENAME}" -o "${TMP_DIR}/${FILENAME}"
 )
 
 mkdir -p "${INSTALL_DIR}"
-install -m 0755 "${TMP_DIR}/${FILENAME}" "${INSTALL_DIR}/videocloud-p2p-daemon"
-echo "Instalado correctamente en ${INSTALL_DIR}/videocloud-p2p-daemon"
+install -m 0755 "${TMP_DIR}/${FILENAME}" "${INSTALL_DIR}/videocloub-p2p-daemon"
+echo "Instalado correctamente en ${INSTALL_DIR}/videocloub-p2p-daemon"
