@@ -1,13 +1,12 @@
-# VideoCloud Plugins · Distribución Oficial
+# VideoCloub Plugins · Distribución Oficial
 
-Distribución pública de paquetes de plugins (`.vcp`) y binarios estáticos del sidecar `videocloud-p2p-daemon` para **VideoCloud**.
+Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estáticos del sidecar `videocloud-p2p-daemon` para **VideoCloub**.
 
 ## Contenido de cada Release
 
 | Artefacto | Descripción | Plataformas |
 |---|---|---|
-| `p2p-libraries.vcp` | Plugin de Bibliotecas Privadas Descentralizadas (P2P) | Linux / Windows (arquitectura independiente) |
-| `torrent-acquisition.vcp` | Plugin de búsqueda y descargas Torrent | Linux / Windows (arquitectura independiente) |
+| `p2p-libraries.vcp` | Plugin oficial de Bibliotecas Privadas Descentralizadas (P2P por invitación) | Linux / Windows (arquitectura independiente) |
 | `videocloud-p2p-daemon-linux-amd64` | Sidecar `go-libp2p` estático | Linux `x86_64` |
 | `videocloud-p2p-daemon-linux-arm64` | Sidecar `go-libp2p` estático | Linux `arm64` (Raspberry Pi 4/5, servidores ARM64) |
 | `videocloud-p2p-daemon-windows-amd64.exe` | Sidecar `go-libp2p` estático | Windows 10/11 `x64` |
@@ -17,8 +16,8 @@ Distribución pública de paquetes de plugins (`.vcp`) y binarios estáticos del
 
 ## Instalación de plugins (`.vcp`)
 
-1. Descarga el paquete `.vcp` desde [Releases](https://github.com/pericorl-tech/videocloud-plugin-release/releases).
-2. En VideoCloud, abre **Ajustes → Plugins** y arrastra el archivo `.vcp` (VideoCloud verifica automáticamente su `SHA256SUMS` interno).
+1. Descarga el paquete `p2p-libraries.vcp` desde [Releases](https://github.com/pericorl-tech/videocloud-plugin-release/releases).
+2. En VideoCloub, abre **Ajustes → Plugins** y arrastra el archivo `.vcp` (VideoCloub verifica automáticamente su `SHA256SUMS` interno).
 3. Para actualizaciones automáticas desde este repositorio público, configura el repositorio de actualizaciones del plugin a `pericorl-tech/videocloud-plugin-release`.
 
 ## Instalación del sidecar P2P (`videocloud-p2p-daemon`)
