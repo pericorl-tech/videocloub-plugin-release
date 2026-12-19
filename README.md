@@ -1,45 +1,44 @@
 # VideoCloub Plugins · Distribución Oficial
 
-Distribución pública oficial del paquete de plugins (`.vcp`) y binarios estáticos del sidecar `videocloub-p2p-daemon` para **VideoCloub**.
+Paquetes oficiales de plugins de **VideoCloub** y sus servicios asociados.
 
-## Contenido de cada Release
+> **Versión actual:** `v4.1.2` (SDK v1) · **Web oficial:** [https://videocloub.com/plugins/](https://videocloub.com/plugins/)
+
+## Contenido de cada Release (`v4.1.x`)
 
 | Artefacto | Descripción | Plataformas |
 |---|---|---|
-| `p2p-libraries.vcp` | Plugin oficial de Bibliotecas Privadas Descentralizadas (P2P por invitación) | Linux / Windows (arquitectura independiente) |
-| `videocloub-p2p-daemon-linux-amd64` | Sidecar `go-libp2p` estático | Linux `x86_64` |
-| `videocloub-p2p-daemon-linux-arm64` | Sidecar `go-libp2p` estático | Linux `arm64` (Raspberry Pi 4/5, servidores ARM64) |
-| `videocloub-p2p-daemon-windows-amd64.exe` | Sidecar `go-libp2p` estático | Windows 10/11 `x64` |
-| `videocloub-p2p-daemon-windows-arm64.exe` | Sidecar `go-libp2p` estático | Windows `arm64` |
-| `SHA256SUMS.txt` | Sumas SHA-256 de todos los artefactos | Todas |
-| `manifest-latest.json` | Manifiesto JSON con versiones, hashes y URLs | Todas |
+| `p2p-libraries.vcp` | Plugin oficial de Bibliotecas compartidas por invitación (SDK v1: interfaz aislada y puente de permisos) | Linux / Windows (arquitectura independiente) |
+| `p2p-libraries-service.zip` | Servicio independiente de Bibliotecas y conectores de red estáticos (`linux/amd64`, `linux/arm64`, `windows/amd64`, `windows/arm64`) | Linux / Windows (`amd64` y `arm64`) |
+| `p2p-libraries-service.zip.sig` | Firma Ed25519 independiente del paquete de servicio | Todas |
+| `SHA256SUMS.txt` y `SHA256SUMS.txt.sig` | Sumas SHA-256 de todos los artefactos y su firma Ed25519 | Todas |
+| `manifest-latest.json` y `manifest-latest.json.sig` | Manifiesto JSON firmado con versiones, hashes y URLs de descarga | Todas |
+| `release-public.key` | Clave pública Ed25519 de verificación | Todas |
 
-## Instalación de plugins (`.vcp`)
+## Requisitos
 
-1. Descarga el paquete `p2p-libraries.vcp` desde [Releases](https://github.com/pericorl-tech/videocloub-plugin-release/releases).
-2. En VideoCloub, abre **Ajustes → Plugins** y arrastra el archivo `.vcp` (VideoCloub verifica automáticamente su `SHA256SUMS` interno).
-3. Para actualizaciones automáticas desde este repositorio público, configura el repositorio de actualizaciones del plugin a `pericorl-tech/videocloub-plugin-release`.
+- **VideoCloub** compatible con **SDK v1** (recomendado **`v1.17.3`** o superior para los nuevos estilos y la integración con la biblioteca).
+- Para el servicio independiente (`p2p-libraries-service.zip`): Python 3 con `cryptography` y los módulos Python de VideoCloub accesibles (`pywin32` adicional en Windows).
 
-## Instalación del sidecar P2P (`videocloub-p2p-daemon`)
+## Instalación (`v4.1.2`)
 
-### Linux (`amd64` y `arm64`)
+La versión 4.1.2 adapta la barra de acciones y los formularios a pantallas pequeñas. Para actualizar desde la 4.1.1 conserva el directorio de datos del servicio y revisa los permisos antes de confirmar la actualización.
 
-```bash
-bash installer-linux/install-p2p-daemon.sh
-```
+1. Descarga **`p2p-libraries.vcp`**, **`p2p-libraries-service.zip`** y los archivos de firma desde [Releases](https://github.com/pericorl-tech/videocloub-plugin-release/releases/latest).
+2. Verifica las firmas Ed25519 y las sumas SHA-256 antes de instalar.
+3. Despliega el servicio independiente (`p2p-libraries-service.zip`) con un directorio de datos privado y configura `VIDEOCLOUB_PLUGIN_SOCKET_P2P_LIBRARIES` en el entorno de arranque de VideoCloub (o la canalización `\\.\pipe\videocloub-p2p-libraries` en Windows).
+4. En VideoCloub, abre **Ajustes → Plugins**, sube **`p2p-libraries.vcp`**, comprueba la huella del editor y concede los permisos que desees activar (`ui.register`, `service.invoke`, `service.lifecycle`, `library.availability`, `library.catalog`, `library.source.read`, `library.project`, `playback.register`, `playback.external` y, opcionalmente, `library.background`).
 
-### Windows (`amd64` y `arm64`)
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\installer-windows\install-p2p-daemon.ps1
-```
+Para instrucciones detalladas de instalación, migración desde `3.x` y uso diario, consulta la [Guía de Interconexión de Bibliotecas](https://videocloub.com/docs/interconexion-bibliotecas/).
 
 ## Verificación de integridad y firma Ed25519
 
-Cada release incluye `release-public.key`, `SHA256SUMS.txt.sig` y `manifest-latest.json.sig` firmados con Ed25519:
+Comprueba que la clave pública coincide con la del editor en el que confías. Desde el directorio que contiene todos los archivos de la versión, verifica la firma y las sumas de comprobación.
 
 ```bash
 openssl pkeyutl -verify -pubin -inkey release-public.key -rawin \
   -in SHA256SUMS.txt -sigfile <(base64 -d SHA256SUMS.txt.sig)
-sha256sum -c SHA256SUMS.txt --ignore-missing
+sha256sum -c SHA256SUMS.txt
 ```
+
+> **Nota sobre versiones anteriores (`3.x`):** Los scripts de `installer-linux/` e `installer-windows/` de este repositorio corresponden al sidecar independiente `videocloub-p2p-daemon` utilizado en ramas `2.x`/`3.x`. A partir de la `4.x`, el conector de red se distribuye dentro de `p2p-libraries-service.zip`.
